@@ -1,0 +1,496 @@
+/* ---------- สีและค่าที่ใช้ทั้งเว็บ (แก้ที่นี่ที่เดียว เปลี่ยนทั้งเว็บ) ---------- */
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --ink: #0b1f3a; /* กรมท่า: สีหลักให้ความรู้สึกน่าเชื่อถือแบบแอปการเงิน */
+  --text: #0f1c2e;
+  --muted: #5b6b82;
+  --border: #d5dce8;
+  --primary: #1450a3;
+  --primary-hover: #0f3f82;
+  --primary-soft: #e7effa;
+  --money: #0b6b50; /* เขียวเข้ม: ใช้กับยอดเงิน */
+  --danger: #c62828;
+  --success: #157347;
+  --radius: 18px;
+
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Leelawadee UI', system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.nowrap {
+  white-space: nowrap; /* ไม่ให้คำว่า "พร้อมเพย์" ถูกตัดขึ้นบรรทัดใหม่กลางคำ */
+}
+
+/* ---------- ส่วนหัว: แถบสีกรมท่า การ์ดด้านล่างจะเลื่อนขึ้นมาทับบางส่วน ---------- */
+.hero {
+  padding: 44px 20px 150px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(160deg, #0b1f3a 0%, #163a66 100%);
+}
+
+.trust {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  color: #cfe0f7;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+}
+
+.hero h1 {
+  margin: 14px 0 6px;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  line-height: 1.25;
+}
+
+.hero-sub {
+  max-width: 480px;
+  margin: 0 auto;
+  color: #b9cbe3;
+}
+
+/* ---------- เลย์เอาต์: มือถือเรียงบนลงล่าง จอใหญ่แบ่ง 2 คอลัมน์ ---------- */
+.layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  max-width: 920px;
+  margin: -110px auto 0;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgb(11 31 58 / 6%),
+    0 16px 40px rgb(11 31 58 / 10%);
+}
+
+.card-title {
+  margin: 0 0 20px;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+/* ---------- ฟอร์ม ---------- */
+.field {
+  margin-bottom: 22px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.optional {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field input::placeholder {
+  color: #a3afc2;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgb(20 80 163 / 15%);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 4px rgb(198 40 40 / 12%);
+}
+
+/* ช่องยอดเงินมีสัญลักษณ์ ฿ ด้านหน้า */
+.input-prefix {
+  position: relative;
+}
+
+.input-prefix span {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input-prefix input {
+  padding-left: 34px;
+}
+
+/* ปุ่มยอดด่วน */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  padding: 5px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+}
+
+.chip:focus-visible {
+  outline: 3px solid rgb(20 80 163 / 35%);
+  outline-offset: 2px;
+}
+
+.chip[aria-pressed='true'] {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.message.ok {
+  font-weight: 500;
+  color: var(--success);
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+/* ---------- ปุ่มหลัก ---------- */
+.button {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: var(--primary);
+  border: none;
+  border-radius: 12px;
+  transition:
+    background 0.15s,
+    transform 0.05s;
+}
+
+.button:hover {
+  background: var(--primary-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(20 80 163 / 35%);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- ก่อนสร้าง QR: วิธีใช้ 3 ขั้น ---------- */
+.steps {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 46px;
+  counter-increment: step;
+}
+
+/* วงกลมตัวเลข 1 2 3 วาดด้วย CSS */
+.steps li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 700;
+  color: var(--primary);
+  content: counter(step);
+  background: var(--primary-soft);
+  border-radius: 50%;
+}
+
+.steps strong {
+  display: block;
+  color: var(--ink);
+}
+
+.steps span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- ผลลัพธ์แบบ "สลิป" ---------- */
+.slip {
+  overflow: hidden; /* ตัดวงกลมรอยปรุให้เหลือครึ่งวง */
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgb(11 31 58 / 6%),
+    0 16px 40px rgb(11 31 58 / 10%);
+}
+
+.slip-head {
+  padding: 18px 24px;
+  color: #fff;
+  background: var(--ink);
+}
+
+.slip-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.slip-head p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b9cbe3;
+}
+
+.slip-section {
+  padding: 22px 28px;
+}
+
+.amount-label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ยอดเงิน: ตัวใหญ่และเด่นที่สุดในหน้า */
+.amount {
+  margin: 0 0 18px;
+  font-size: clamp(2.2rem, 7vw, 2.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--money);
+}
+
+.amount.amount-open {
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.qr-frame {
+  position: relative;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.qr-frame canvas {
+  display: block;
+  transition:
+    filter 0.2s,
+    opacity 0.2s;
+}
+
+/* QR ที่ไม่ตรงกับฟอร์มแล้ว: เบลอจนสแกนไม่ได้ */
+.qr-frame.is-stale canvas {
+  filter: blur(6px);
+  opacity: 0.3;
+}
+
+.stale-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* เส้นประพร้อมรอยปรุครึ่งวงกลมสองข้าง เหมือนตั๋ว/สลิป */
+.slip-divider {
+  position: relative;
+  margin: 0 22px;
+  border-top: 2px dashed var(--border);
+}
+
+.slip-divider::before,
+.slip-divider::after {
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  content: '';
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.slip-divider::before {
+  left: -35px;
+}
+
+.slip-divider::after {
+  right: -35px;
+}
+
+.recipient-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.recipient-id {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.scan-tip {
+  margin: 0 0 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.payload {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.payload summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.payload code {
+  display: block;
+  margin: 10px 0 6px;
+  padding: 10px 12px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.78rem;
+  word-break: break-all;
+  background: #f3f5f9;
+  border-radius: 8px;
+}
+
+.link-button {
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.footer {
+  margin: 32px 0 0;
+  padding: 0 20px 40px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 32px 16px 130px;
+  }
+
+  .layout {
+    padding: 0 14px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .slip-section {
+    padding: 20px 22px;
+  }
+}
