@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import QrResult from './components/QrResult.jsx'
+import ThemeSwitcher from './components/ThemeSwitcher.jsx'
+import WallMonster from './components/WallMonster.jsx'
 import {
   ID_TYPE_LABEL,
   formatPromptPayId,
@@ -65,6 +67,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="hero">
+        <div className="topbar">
+          <ThemeSwitcher />
+        </div>
         <p className="trust">
           <LockIcon /> ข้อมูลไม่ออกจากเครื่องของคุณ
         </p>
@@ -75,7 +80,8 @@ export default function App() {
       </header>
 
       <main className="layout">
-        <form className="card" onSubmit={handleSubmit} noValidate>
+        <form className="card form-card" onSubmit={handleSubmit} noValidate>
+          <WallMonster shout={getMonsterShout(idInput, amountInput, errors)} />
           <h2 className="card-title">ข้อมูลผู้รับเงิน</h2>
 
           <div className="field">
@@ -166,6 +172,19 @@ function getIdHint(input) {
     return { ok: false, text: `พิมพ์แล้ว ${count} หลัก (เบอร์โทร 10 หลัก / เลขบัตร 13 หลัก)` }
   }
   return { ok: false, text: 'เบอร์มือถือ 10 หลัก หรือเลขบัตรประชาชน 13 หลัก' }
+}
+
+/**
+ * คำที่ยักษ์ในธีม Pixel ตะโกนเมื่อกรอกผิด (null = ไม่มีอะไรผิด)
+ * เช็กระหว่างพิมพ์เฉพาะสิ่งที่ผิดแน่ๆ เช่นพิมพ์ตัวอักษร หรือเลขเกิน ส่วนที่ยังพิมพ์ไม่จบ (เช่น 9 หลัก) จะรอให้กดปุ่มก่อน
+ */
+function getMonsterShout(idInput, amountInput, errors) {
+  if (/[^\d\s()+-]/.test(idInput)) return 'ตัวเลขเท่านั้น!!'
+  if (idInput.replace(/\D/g, '').length > 13) return 'เกิน 13 หลักแล้ว!!'
+  if (/[^\d.,\s]/.test(amountInput)) return 'ยอดเงินต้องเป็นตัวเลข!!'
+  if (/\.\d{3}/.test(amountInput) || amountInput.split('.').length > 2) return 'ทศนิยมแค่ 2 ตำแหน่ง!!'
+  if (errors.id || errors.amount) return 'ตรวจอีกทีซิ!!'
+  return null
 }
 
 /** แสดงก่อนสร้าง QR: บอกวิธีใช้ 3 ขั้นแทนกล่องว่าง */
