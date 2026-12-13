@@ -609,8 +609,9 @@ input {
   --code-bg: #fff4dc;
   --ring: rgb(228 87 46 / 30%);
   --shadow: 6px 6px 0 #1b1a2e;
-  /* ฟอนต์ pixel มีแค่ตัวอังกฤษและตัวเลข ตัวไทยเบราว์เซอร์จะใช้ฟอนต์ถัดไปเอง */
-  --font: 'Pixelify Sans', 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+  /* ฟอนต์ pixel มีแค่ตัวอังกฤษและตัวเลข ตัวไทยเบราว์เซอร์จะใช้ฟอนต์ถัดไปเอง
+     ใช้ Silkscreen เพราะเลข 2 5 7 อ่านชัด (Pixelify Sans เลข 5 ดูเหมือนตัว S อันตรายกับยอดเงิน) */
+  --font: 'Silkscreen', 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
   --hero-bg:
     linear-gradient(rgb(255 255 255 / 6%) 2px, transparent 2px) 0 0 / 16px 16px,
     linear-gradient(90deg, rgb(255 255 255 / 6%) 2px, transparent 2px) 0 0 / 16px 16px,
