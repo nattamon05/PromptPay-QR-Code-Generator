@@ -1,0 +1,24 @@
+# dependencies (ติดตั้งใหม่ได้ด้วย npm install)
+node_modules
+
+# ไฟล์ที่ได้จากการ build
+dist
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# local env
+.env
+.env.local
+
+# local tool settings
+.claude/
+.vercel
