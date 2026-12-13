@@ -64,17 +64,24 @@ export default function QrResult({ result, isStale }) {
           {displayAmount ?? 'ผู้จ่ายกรอกยอดเอง'}
         </p>
 
-        <div className={`qr-frame ${isStale ? 'is-stale' : ''}`}>
-          <QRCodeCanvas
-            ref={canvasRef}
-            value={payload}
-            size={512} // วาดใหญ่ไว้ให้รูปที่ดาวน์โหลดคมชัด แต่แสดงผลตามขนาดกรอบ
-            level="M"
-            marginSize={4} // ขอบขาวรอบ QR (quiet zone) ช่วยให้กล้องอ่านง่าย
-            style={{ width: '100%', height: 'auto' }}
-            role="img"
-            aria-label={`QR Code พร้อมเพย์ ${maskedId}${displayAmount ? ` ยอด ${displayAmount}` : ''}`}
-          />
+        {/* key = payload: สร้าง QR ใหม่เมื่อไร เอฟเฟกต์ตอนโผล่ (ตามธีม) จะเล่นใหม่ */}
+        <div key={payload} className={`qr-frame ${isStale ? 'is-stale' : ''}`}>
+          {/* qr-mover: ธีม Pixel ให้มือยักษ์ดัน QR เข้ามาจากขวา (ธีมอื่นอยู่นิ่ง) */}
+          <div className="qr-mover">
+            <QRCodeCanvas
+              ref={canvasRef}
+              value={payload}
+              size={512} // วาดใหญ่ไว้ให้รูปที่ดาวน์โหลดคมชัด แต่แสดงผลตามขนาดกรอบ
+              level="M"
+              marginSize={4} // ขอบขาวรอบ QR (quiet zone) ช่วยให้กล้องอ่านง่าย
+              style={{ width: '100%', height: 'auto' }}
+              role="img"
+              aria-label={`QR Code พร้อมเพย์ ${maskedId}${displayAmount ? ` ยอด ${displayAmount}` : ''}`}
+            />
+            <span className="qr-push-hand" aria-hidden="true" />
+          </div>
+          {/* ธีม Dark fantasy: ผ้าดำคลุม QR แล้วไหม้หายจากล่างขึ้นบน */}
+          <span className="qr-cloth" aria-hidden="true" />
           {isStale && (
             <p className="stale-overlay" role="status">
               ข้อมูลในฟอร์มเปลี่ยนไปแล้ว

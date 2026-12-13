@@ -10,16 +10,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Pirata+One&display=swap"
+    />
+    <!-- ตัวเลขของธีม Fantasy: โหลดเฉพาะเลข 0-9 ของ Cinzel (ไฟล์เล็กมาก) เพราะเลขของ Pirata One อ่านยาก -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&text=0123456789&display=swap"
     />
     <script>
-      // ตั้งธีมก่อนหน้าเว็บวาด กันจอกะพริบสีขาวแวบหนึ่งตอนเปิดด้วยธีมดำ
+      // ตั้งธีมก่อนหน้าเว็บวาด กันจอกะพริบสีขาวแวบหนึ่งตอนเปิดด้วยธีมมืด
+      // (ต้องตรงกับ ThemeSwitcher.jsx) data-theme = light | dark | pixel | fantasy, data-mode = light | dark
       try {
-        const saved = localStorage.getItem('theme')
-        const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light')
+        let style = localStorage.getItem('theme-style')
+        let mode = localStorage.getItem('theme-mode')
+        const old = localStorage.getItem('theme') // ค่าจากเวอร์ชันก่อนที่มีปุ่มเลือกแบบเดียว
+        if (!style && old) {
+          style = old === 'pixel' || old === 'fantasy' ? old : 'normal'
+          mode = old === 'dark' || old === 'fantasy' ? 'dark' : 'light'
+        }
+        style = style || 'normal'
+        mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = style === 'normal' ? mode : style
+        document.documentElement.dataset.mode = mode
       } catch {
         document.documentElement.dataset.theme = 'light'
+        document.documentElement.dataset.mode = 'light'
       }
     </script>
     <title>PromptPay QR Generator — สร้าง QR พร้อมเพย์</title>
