@@ -15,7 +15,7 @@
  *         01  เบอร์โทร → "0066" + เบอร์ที่ตัด 0 ตัวแรกออก (รวม 13 หลัก)
  *         02  เลขบัตรประชาชน / เลขผู้เสียภาษี 13 หลัก
  *   53  สกุลเงิน                           "764" = บาท (ตามมาตรฐาน ISO 4217)
- *   54  จำนวนเงิน (ใส่เฉพาะตอนระบุยอด)     เช่น "100.00"
+ *   54  จำนวนเงิน (ใส่เฉพาะตอนระบุยอด)     เช่น "100.00" ยาวได้ไม่เกิน 13 ตัวอักษร
  *   58  ประเทศ                             "TH"
  *   63  CRC — เลขตรวจสอบ 4 หลัก ต้องอยู่ท้ายสุดเสมอ
  */
@@ -23,7 +23,7 @@
 const PROMPTPAY_AID = 'A000000677010111'
 const CURRENCY_THB = '764'
 const COUNTRY_TH = 'TH'
-const MAX_AMOUNT_LENGTH = 13 // ช่อง 54 ยาวได้ไม่เกิน 13 ตัวอักษรตามมาตรฐาน
+const MAX_AMOUNT = 9999999999.99 // ช่อง 54 ยาวได้ไม่เกิน 13 ตัวอักษร = เลข 10 หลัก + จุด + ทศนิยม 2 หลัก
 
 export const ID_TYPE_LABEL = {
   phone: 'เบอร์โทรศัพท์',
@@ -97,6 +97,10 @@ export function parsePromptPayId(input) {
 
   if (digits.length === 13) {
     if (!isValidThaiId(digits)) {
+      // เบอร์แบบสากล 0066… มี 13 หลักเท่าเลขบัตร บอกวิธีกรอกที่ถูก แทนที่จะบอกว่าเลขบัตรผิด
+      if (digits.startsWith('0066')) {
+        return { error: 'ถ้าเป็นเบอร์โทร กรอกแบบ 0812345678 หรือ +66 81 234 5678 (ไม่ต้องขึ้นต้นด้วย 0066)' }
+      }
       return { error: 'เลขบัตรประชาชนไม่ถูกต้อง (หลักสุดท้ายไม่ตรงกับเลขตรวจสอบ) กรุณาตรวจสอบอีกครั้ง' }
     }
     return { type: 'nationalId', id: digits }
@@ -107,8 +111,12 @@ export function parsePromptPayId(input) {
   }
 }
 
+/**
+ * เทียบเป็นตัวเลข ไม่ใช่นับความยาวข้อความ เพราะยอดตั้งแต่ 1e21 ขึ้นไป toFixed(2) จะคืน "1e+21"
+ * ซึ่งสั้นพอจะผ่านการนับความยาว แต่เป็นยอดที่แอปธนาคารอ่านไม่ได้
+ */
 function isValidAmount(amount) {
-  return Number.isFinite(amount) && amount > 0 && amount.toFixed(2).length <= MAX_AMOUNT_LENGTH
+  return Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT
 }
 
 /**
@@ -129,7 +137,7 @@ export function parseAmount(input) {
     return { error: 'ยอดเงินต้องมากกว่า 0 บาท' }
   }
   if (!isValidAmount(amount)) {
-    return { error: 'ยอดเงินสูงเกินไป' }
+    return { error: 'ยอดเงินสูงเกินไป (สูงสุด 9,999,999,999.99 บาท)' }
   }
   return { amount }
 }

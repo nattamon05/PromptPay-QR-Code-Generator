@@ -78,6 +78,7 @@ describe('generatePayload', () => {
     expect(() => generatePayload('0812345678', 0)).toThrow()
     expect(() => generatePayload('0812345678', -5)).toThrow()
     expect(() => generatePayload('0812345678', Number.NaN)).toThrow()
+    expect(() => generatePayload('0812345678', 1e21)).toThrow() // toFixed(2) ได้ "1e+21"
   })
 })
 
@@ -95,6 +96,13 @@ describe('parsePromptPayId', () => {
     expect(parsePromptPayId('8812345678').error).toBeDefined() // 10 หลักแต่ไม่ขึ้นต้นด้วย 0
     expect(parsePromptPayId('1234567890122').error).toBeDefined() // หลักตรวจสอบผิด
     expect(parsePromptPayId('08l2345678').error).toBeDefined() // มีตัวอักษรปน
+  })
+})
+
+describe('parsePromptPayId: เบอร์แบบ 0066', () => {
+  it('บอกวิธีกรอกเบอร์ให้ถูก แทนที่จะบอกว่าเลขบัตรผิด', () => {
+    expect(parsePromptPayId('0066812345678').error).toContain('0066')
+    expect(parsePromptPayId('0066 81 234 5678').error).toContain('0066')
   })
 })
 

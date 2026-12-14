@@ -328,7 +328,7 @@ input {
 }
 
 .chip:focus-visible {
-  outline: 3px solid rgb(20 80 163 / 35%);
+  outline: 3px solid var(--ink); /* ใช้สีตัวหนังสือหลัก จะเห็นชัดทุกธีม ทั้งพื้นสว่างและพื้นมืด */
   outline-offset: 2px;
 }
 
@@ -380,7 +380,7 @@ input {
 }
 
 .button:focus-visible {
-  outline: 3px solid rgb(20 80 163 / 35%);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -592,6 +592,11 @@ input {
   border: none;
 }
 
+.link-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .footer {
   margin: 32px 0 0;
   padding: 0 20px 40px;
@@ -781,6 +786,12 @@ input {
 }
 
 /* กรอบเหล็กหมุดทองรอบ QR (ตัว QR ข้างในยังดำบนขาวเหมือนเดิม) */
+/* Fantasy กลางคืน: แดงเลือดนกบนพื้นมืดอ่านแทบไม่ออก ตัวเลขขั้นตอนกับปุ่มคัดลอกจึงใช้สีทองแทน */
+:root[data-theme='fantasy'][data-mode='dark'] .steps li::before,
+:root[data-theme='fantasy'][data-mode='dark'] .link-button {
+  color: var(--money);
+}
+
 :root[data-theme='fantasy'] .qr-frame {
   padding: 10px;
   background:
@@ -985,7 +996,9 @@ input {
   bottom: calc(var(--u) * 6);
   left: calc(100% - 8px);
   width: max-content;
-  max-width: 160px;
+  /* จอแคบมาก (ต่ำกว่า ~350px) กล่องจะหดตามจอ ไม่ล้นขอบจนหน้าเว็บเลื่อนซ้ายขวาได้
+     190px = ระยะจากขอบจอซ้ายถึงจุดเริ่มกล่องคำพูด (ขอบการ์ด + ตัวละคร) เผื่อเงาอีกนิด */
+  max-width: min(160px, calc(100vw - 190px));
   margin: 0;
   padding: 6px 10px;
   font-size: 0.85rem;

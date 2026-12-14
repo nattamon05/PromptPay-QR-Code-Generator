@@ -22,10 +22,13 @@ const COLORS = {
  * @returns {Promise<string>} รูป PNG แบบ data URL
  */
 export async function createQrCardImage({ qrCanvas, amountText, recipientLabel, recipientId }) {
-  // รอฟอนต์ไทยโหลดเสร็จก่อนวาด ไม่อย่างนั้นตัวหนังสือในรูปจะเป็นฟอนต์สำรอง
-  // (ส่งข้อความภาษาไทยไปด้วย เพื่อให้โหลดฟอนต์ชุดที่มีตัวอักษรไทย)
+  // รอฟอนต์โหลดเสร็จก่อนวาด ไม่อย่างนั้นตัวหนังสือในรูปจะเป็นฟอนต์สำรอง
+  // ฟอนต์ถูกแบ่งเป็นไฟล์ตามชุดตัวอักษร (ไทย / อังกฤษ+ตัวเลข) จึงส่งตัวอย่างทั้งสองชุดไปให้โหลดครบ
+  // ธีม Pixel / Fantasy ใช้ฟอนต์อื่นกับตัวเลขบนหน้าเว็บ ไฟล์ตัวเลขของ IBM Plex จึงยังไม่เคยถูกโหลด
   await Promise.all(
-    ['400', '600', '700'].map((weight) => document.fonts.load(`${weight} 40px ${FONT}`, 'สแกน฿')),
+    ['400', '600', '700'].map((weight) =>
+      document.fonts.load(`${weight} 40px ${FONT}`, 'สแกน฿ PromptPay 0123456789'),
+    ),
   ).catch(() => {})
 
   const width = 1080

@@ -111,7 +111,7 @@ export default function QrResult({ result, isStale }) {
         <details className="payload">
           <summary>ดูข้อมูลดิบใน QR (payload)</summary>
           <code>{payload}</code>
-          <button type="button" className="link-button" onClick={handleCopy}>
+          <button type="button" className="link-button" onClick={handleCopy} disabled={isStale}>
             {copied ? 'คัดลอกแล้ว ✓' : 'คัดลอก'}
           </button>
         </details>

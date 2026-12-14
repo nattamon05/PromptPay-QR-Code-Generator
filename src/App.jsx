@@ -88,7 +88,7 @@ export default function App() {
             <label htmlFor="promptpay-id">เบอร์โทรศัพท์ หรือ เลขบัตรประชาชน</label>
             <input
               id="promptpay-id"
-              inputMode="numeric"
+              inputMode="tel"
               autoComplete="off"
               placeholder="เช่น 0812345678"
               value={idInput}
