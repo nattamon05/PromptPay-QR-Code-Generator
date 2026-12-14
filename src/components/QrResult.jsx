@@ -94,9 +94,11 @@ export default function QrResult({ result, isStale }) {
 
       <div className="slip-divider" aria-hidden="true" />
 
-      <div className="slip-section">
+      <div className="slip-section slip-recipient">
         <p className="recipient-label">{recipientLabel}</p>
-        <p className="recipient-id">{maskedId}</p>
+        <p className="recipient-id" data-type={target.type}>
+          {maskedId}
+        </p>
         <p className="scan-tip">แอปธนาคารจะแสดงชื่อบัญชีจริงให้ผู้จ่ายตรวจก่อนกดยืนยัน</p>
 
         <button

@@ -554,6 +554,11 @@ input {
   color: var(--ink);
 }
 
+/* ให้ตัวเลขผู้รับเงินย่อขนาดตามความกว้างส่วนนี้ได้ (หน่วย cqi = % ของความกว้างส่วนนี้) ใช้ในธีม Pixel */
+.slip-recipient {
+  container-type: inline-size;
+}
+
 .scan-tip {
   margin: 0 0 18px;
   font-size: 0.85rem;
@@ -731,6 +736,20 @@ input {
 :root[data-theme='pixel'] .theme-switcher button[aria-pressed='true'] {
   color: #1b1a2e;
   background: #ffd23f;
+}
+
+/* ฟอนต์ pixel ตัวกว้าง เลขผู้รับเงินเลยยาวเกินการ์ดบนมือถือและแท็บเล็ต (เลขบัตรยาว 17 ตัว ตัดบรรทัดเหลือเลขตัวเดียว)
+   ย่อตามความกว้างการ์ดให้อยู่บรรทัดเดียวเสมอ แต่ไม่ใหญ่กว่าขนาดปกติ 1.3rem
+   ตัวเลข cqi มาจากความกว้างจริงของฟอนต์: เบอร์โทร 12 ตัว ≈ 10.7 เท่าของขนาดฟอนต์, เลขบัตร 17 ตัว ≈ 15.7 เท่า */
+@supports (width: 1cqi) {
+  :root[data-theme='pixel'] .recipient-id {
+    font-size: min(1.3rem, 9.1cqi);
+    white-space: nowrap;
+  }
+
+  :root[data-theme='pixel'] .recipient-id[data-type='nationalId'] {
+    font-size: min(1.3rem, 6.2cqi);
+  }
 }
 
 /* ---------- ธีม Dark fantasy: ปราสาทยามค่ำคืน เกราะดำ ทองเก่า แดงเลือดนก ---------- */
