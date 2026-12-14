@@ -415,7 +415,7 @@ input {
   width: 32px;
   height: 32px;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-text, var(--primary));
   content: counter(step);
   background: var(--primary-soft);
   border-radius: 50%;
@@ -586,7 +586,7 @@ input {
   padding: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text, var(--primary));
   cursor: pointer;
   background: none;
   border: none;
@@ -642,8 +642,10 @@ input {
   --text: #dbe3ef;
   --muted: #93a3bb;
   --border: #2a3850;
-  --primary: #3d7ee6;
-  --primary-hover: #5a93ef;
+  /* ปุ่มใช้ฟ้าเข้มขึ้นให้ตัวหนังสือขาวอ่านชัด (4.5:1 ขึ้นไป) ส่วนตัวหนังสือสีฟ้าบนพื้นมืดใช้ฟ้าอ่อน */
+  --primary: #2870e3;
+  --primary-hover: #1b62d4;
+  --primary-text: #6ea1f2;
   --primary-soft: #1c2c47;
   --money: #3fd29a;
   --danger: #ff7b72;
@@ -665,12 +667,14 @@ input {
   --text: #1b1a2e;
   --muted: #5c5872;
   --border: #1b1a2e;
-  --primary: #e4572e;
-  --primary-hover: #c4431d;
+  /* ส้มเข้มพอให้ตัวหนังสือขาวบนปุ่มอ่านชัด (4.5:1 ขึ้นไป) ตัวหนังสือสีส้มบนพื้นการ์ดใช้ส้มเข้มกว่านั้นอีกนิด */
+  --primary: #d1441b;
+  --primary-hover: #ba3c18;
+  --primary-text: #b33a17;
   --primary-soft: #ffe1d6;
   --money: #1f8a3b;
   --danger: #d62828;
-  --success: #1f8a3b;
+  --success: #1e8639;
   --radius: 0;
   --radius-sm: 0;
   --radius-pill: 0;
@@ -813,8 +817,9 @@ input {
   --text: #fff4dc;
   --muted: #b8b4d8;
   --border: #fff4dc;
-  --primary: #e4572e;
-  --primary-hover: #ff7a4d;
+  --primary: #d1441b;
+  --primary-hover: #ba3c18;
+  --primary-text: #ff7a4d; /* ตัวหนังสือสีส้มบนพื้นมืดใช้ส้มสว่าง */
   --primary-soft: #4a2a3a;
   --money: #7ee08a;
   --danger: #ff6b6b;
