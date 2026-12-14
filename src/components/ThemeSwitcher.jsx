@@ -53,7 +53,7 @@ const MoonIcon = () => (
 
 /**
  * แถบเลือกธีม: แท็บเลือกสไตล์ + ปุ่มเลื่อนกลางวัน/กลางคืน
- * จำค่าที่เลือกไว้ใน localStorage ครั้งหน้าเปิดเว็บจะได้ธีมเดิม
+ * เปิดเว็บจะเริ่มที่สไตล์ "ปกติ" ทุกครั้ง (index.html ตั้งไว้) จึงจำไว้ใน localStorage แค่กลางวัน/กลางคืน
  */
 export default function ThemeSwitcher() {
   const [style, setStyle] = useState(() => readStart().style)
@@ -68,7 +68,6 @@ export default function ThemeSwitcher() {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', BROWSER_BAR_COLOR[`${theme}-${mode}`])
     try {
-      localStorage.setItem('theme-style', style)
       localStorage.setItem('theme-mode', mode)
     } catch {
       // บางเบราว์เซอร์ (เช่นโหมดส่วนตัว) ไม่ให้บันทึก ก็แค่จำไม่ได้ ไม่เป็นไร

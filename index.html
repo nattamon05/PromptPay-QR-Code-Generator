@@ -19,18 +19,18 @@
     />
     <script>
       // ตั้งธีมก่อนหน้าเว็บวาด กันจอกะพริบสีขาวแวบหนึ่งตอนเปิดด้วยธีมมืด
+      // เปิดเว็บจะเริ่มที่สไตล์ "ปกติ" เสมอ ส่วนกลางวัน/กลางคืนใช้ค่าที่เคยเลือกไว้ (ถ้าไม่เคยเลือก ใช้ตามที่ตั้งไว้ในเครื่อง)
       // (ต้องตรงกับ ThemeSwitcher.jsx) data-theme = light | dark | pixel | fantasy, data-mode = light | dark
       try {
-        let style = localStorage.getItem('theme-style')
         let mode = localStorage.getItem('theme-mode')
         const old = localStorage.getItem('theme') // ค่าจากเวอร์ชันก่อนที่มีปุ่มเลือกแบบเดียว
-        if (!style && old) {
-          style = old === 'pixel' || old === 'fantasy' ? old : 'normal'
+        if (!mode && old) {
           mode = old === 'dark' || old === 'fantasy' ? 'dark' : 'light'
         }
-        style = style || 'normal'
-        mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        document.documentElement.dataset.theme = style === 'normal' ? mode : style
+        if (mode !== 'light' && mode !== 'dark') {
+          mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = mode // สไตล์ปกติ: ชื่อธีมคือ light หรือ dark
         document.documentElement.dataset.mode = mode
       } catch {
         document.documentElement.dataset.theme = 'light'
