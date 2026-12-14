@@ -53,7 +53,7 @@ QR ที่ได้สแกนด้วยแอปธนาคารได�
 
 ## วิธีรันบนเครื่อง
 
-ต้องติดตั้ง [Node.js](https://nodejs.org) เวอร์ชัน 20.19 ขึ้นไป (แนะนำรุ่น LTS)
+ต้องติดตั้ง [Node.js](https://nodejs.org) เวอร์ชัน 22.12 ขึ้นไป (แนะนำรุ่น LTS)
 
 ```bash
 git clone https://github.com/nattamon05/PromptPay-QR-Code-Generator.git
